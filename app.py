@@ -148,5 +148,5 @@ st.plotly_chart(fig_ship, use_container_width=True)
 # ============================================================
 # Data preview section
 # ============================================================
-st.subheader("📄 Filtered Data Preview")
+st.subheader("Filtered Data Preview")
 st.dataframe(filtered_df.head(50))
