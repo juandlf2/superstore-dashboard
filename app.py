@@ -27,7 +27,7 @@ df["Order Date"] = pd.to_datetime(df["Order Date"])
 # ------------------------------------------------------------
 # dashboard title and description
 # ------------------------------------------------------------
-st.title("📊 Superstore Performance Dashboard")
+st.title("Superstore Performance Dashboard")
 st.markdown(
     "Interactive dashboard using Plotly visuals. "
     "Explore sales, profit margin, and shipping performance."
@@ -128,14 +128,11 @@ st.plotly_chart(fig_profit, use_container_width=True)
 # ------------------------------------------------------------
 # Count orders by shipping performance
 # ------------------------------------------------------------
-ship_perf_counts = (
-    filtered_df["Ship_Performance"]
-    .value_counts()
-    .reset_index()
-    .rename(columns={"index": "Ship_Performance", "Ship_Performance": "Count"})
-)
-
-st.subheader("Shipping Performance Breakdown")
+# ------------------------------------------------------------
+# Shipping Performance Breakdown (Pie Chart)
+# ------------------------------------------------------------
+ship_perf_counts = filtered_df["Ship_Performance"].value_counts().reset_index()
+ship_perf_counts.columns = ["Ship_Performance", "Count"]
 
 fig_ship = px.pie(
     ship_perf_counts,
@@ -144,7 +141,9 @@ fig_ship = px.pie(
     title="Shipping Performance Distribution"
 )
 
+st.subheader("Shipping Performance Breakdown")
 st.plotly_chart(fig_ship, use_container_width=True)
+
 
 # ============================================================
 # Data preview section
